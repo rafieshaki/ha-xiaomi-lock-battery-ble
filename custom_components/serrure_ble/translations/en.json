@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi lock over Bluetooth",
+        "description": "The Bluetooth key of the lock will be requested from your Xiaomi account through Xiaomi Miot. It stays in Home Assistant. This integration can only read the battery.",
+        "data": {
+          "lock_entity": "Lock to follow (optional)"
+        },
+        "data_description": {
+          "lock_entity": "The battery is read one minute after this lock becomes locked. Leave empty to read only with the button."
+        }
+      },
+      "pin": {
+        "title": "Security code",
+        "description": "Xiaomi protects the key of your lock with a code. Enter the security code of this lock. If you never set one in Xiaomi Home, try the code you type on the keypad. It is not stored.",
+        "data": {
+          "pin": "Security code"
+        }
+      }
+    },
+    "error": {
+      "no_lock": "The lock was not found in Xiaomi Miot. Check that Miot is loaded and that the lock is enabled there.",
+      "no_cloud": "Xiaomi Miot is not signed in to the Xiaomi account for this lock.",
+      "cloud_error": "The Xiaomi account did not answer correctly.",
+      "no_key": "The Xiaomi account has no Bluetooth key for this lock.",
+      "bad_key": "The key does not have the expected format."
+    },
+    "abort": {
+      "already_configured": "This lock is already configured.",
+      "single_instance_allowed": "This lock is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Automatic reading",
+        "data": {
+          "lock_entity": "Lock to follow (optional)"
+        },
+        "data_description": {
+          "lock_entity": "The battery is read one minute after this lock becomes locked. Leave empty to read only with the button."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "lire": {
+        "name": "Read battery"
+      }
+    },
+    "sensor": {
+      "batterie_serrure": {
+        "name": "Lock battery"
+      },
+      "batterie_clavier": {
+        "name": "Keypad battery"
+      },
+      "derniere_lecture": {
+        "name": "Last reading"
+      },
+      "resultat": {
+        "name": "Result",
+        "state": {
+          "never": "No reading yet",
+          "reading": "Reading",
+          "ok": "Success",
+          "auth_refused": "Key rejected",
+          "not_seen": "Lock not seen",
+          "no_channels": "Empty Bluetooth answer",
+          "timeout": "Too long",
+          "bluetooth": "Bluetooth connection failed",
+          "failed": "Failed"
+        }
+      }
+    },
+    "update": {
+      "firmware_xiaomi": {
+        "name": "Firmware"
+      }
+    }
+  }
+}

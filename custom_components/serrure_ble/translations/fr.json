@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Serrure Xiaomi en Bluetooth",
+        "description": "La clé Bluetooth de la serrure va être demandée à ton compte Xiaomi, par l'intermédiaire de Xiaomi Miot. Elle reste dans Home Assistant. Cette intégration ne sait que lire la batterie.",
+        "data": {
+          "lock_entity": "Serrure à suivre (facultatif)"
+        },
+        "data_description": {
+          "lock_entity": "La batterie est lue une minute après le verrouillage de cette serrure. Laisse vide pour ne lire qu'avec le bouton."
+        }
+      },
+      "pin": {
+        "title": "Code de sécurité",
+        "description": "Xiaomi protège la clé de ta serrure par un code. Saisis le code de sécurité de cette serrure. Si tu n'en as jamais défini dans Xiaomi Home, essaie le code que tu tapes sur le clavier. Il n'est pas enregistré.",
+        "data": {
+          "pin": "Code de sécurité"
+        }
+      }
+    },
+    "error": {
+      "no_lock": "La serrure n'a pas été trouvée dans Xiaomi Miot. Vérifie que Miot est chargé et que la serrure y est active.",
+      "no_cloud": "Xiaomi Miot n'est pas connecté au compte Xiaomi pour cette serrure.",
+      "cloud_error": "Le compte Xiaomi n'a pas répondu correctement.",
+      "no_key": "Le compte Xiaomi ne fournit pas de clé Bluetooth pour cette serrure.",
+      "bad_key": "La clé reçue n'a pas le format attendu."
+    },
+    "abort": {
+      "already_configured": "Cette serrure est déjà configurée.",
+      "single_instance_allowed": "Cette serrure est déjà configurée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lecture automatique",
+        "data": {
+          "lock_entity": "Serrure à suivre (facultatif)"
+        },
+        "data_description": {
+          "lock_entity": "La batterie est lue une minute après le verrouillage de cette serrure. Laisse vide pour ne lire qu'avec le bouton."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "lire": {
+        "name": "Lire la batterie"
+      }
+    },
+    "sensor": {
+      "batterie_serrure": {
+        "name": "Batterie serrure"
+      },
+      "batterie_clavier": {
+        "name": "Batterie clavier"
+      },
+      "derniere_lecture": {
+        "name": "Dernière lecture"
+      },
+      "resultat": {
+        "name": "Résultat",
+        "state": {
+          "never": "Aucune lecture",
+          "reading": "Lecture en cours",
+          "ok": "Lecture réussie",
+          "auth_refused": "Clé refusée",
+          "not_seen": "Serrure non captée",
+          "no_channels": "Réponse Bluetooth vide",
+          "timeout": "Trop long",
+          "bluetooth": "Échec de la connexion Bluetooth",
+          "failed": "Échec"
+        }
+      }
+    },
+    "update": {
+      "firmware_xiaomi": {
+        "name": "Firmware"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "serrure_ble",
+  "name": "Xiaomi Lock Battery (Bluetooth)",
+  "after_dependencies": ["xiaomi_miot"],
+  "codeowners": ["@rafieshaki"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/rafieshaki/ha-xiaomi-lock-battery-ble",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/rafieshaki/ha-xiaomi-lock-battery-ble/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
